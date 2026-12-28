@@ -9,6 +9,12 @@
   let favoris = [];
   try { favoris = JSON.parse(localStorage.getItem("abba-favoris")) || []; } catch {}
 
+  // Titres personnalisés : gardés sur l'appareil de la personne, clé -> titre
+  let titres = {};
+  try { titres = JSON.parse(localStorage.getItem("abba-titres")) || {}; } catch {}
+  const titre = (cle, origine) => titres[cle] || origine;
+  const crayon = (cle, origine) => `<button class="rond crayon" data-cle="${esc(cle)}" data-origine="${esc(origine)}" aria-label="Modifier le titre : ${esc(titre(cle, origine))}">${ico("crayon")}</button>`;
+
   /* ---------- Morceaux de page ---------- */
   const carrousel = l => l.length ? `<div class="carrousel" role="group" aria-label="Photos à faire défiler">${l.map(p =>
     `<button class="diapo" data-photo="${esc(p.image)}" data-titre="${esc(p.titre)}"><img src="${esc(p.image)}" alt=""><span>${esc(p.titre)}</span></button>`).join("")}</div>` : "";
@@ -19,7 +25,7 @@
   const listeSources = () => `<ul class="sources">${C.sources.map(s =>
     `<li><a href="#source-${s.id}"><img src="${esc(s.image)}" alt=""><span class="nom">${esc(s.nom)}<small>${esc(s.theme)}</small></span>${ico("chevron")}</a></li>`).join("")}</ul>`;
   const notes = l => `<ul class="fichiers">${l.map(n =>
-    `<li><a href="${esc(n.fichier)}" target="_blank" rel="noopener">${ico("notes")}<span>${esc(n.titre)}</span></a></li>`).join("")}</ul>`;
+    `<li><a href="${esc(n.fichier)}" target="_blank" rel="noopener">${ico("notes")}<span>${esc(titre("note:" + n.fichier, n.titre))}</span></a>${crayon("note:" + n.fichier, n.titre)}</li>`).join("")}</ul>`;
 
   function contact() {
     const c = C.contact, liens = [];
@@ -47,9 +53,9 @@
         `<li><button class="piste" data-piste="${i}"><span class="carre">${ico("lecture")}</span><span><strong>${esc(a.titre)}</strong><small>${esc(a.info)}</small></span></button>
          <button class="rond coeur" data-favori="${esc(a.fichier)}" aria-pressed="${favoris.includes(a.fichier)}" aria-label="Favori : ${esc(a.titre)}">${ico("coeur")}</button></li>`).join("")}</ul>`
         : `<p>Les premiers audios arrivent bientôt.</p>`}</section>`],
-    notes: () => ["Notes", `<div class="tete"><h1>Notes</h1><p>Les notes PDF de chaque source, à lire ou à garder.</p></div>
-      <section class="bloc notes">${C.sources.map(s => `<details><summary><img src="${esc(s.image)}" alt=""><span class="nom">${esc(s.nom)}<small>${s.notes.length ? `${s.notes.length} note${s.notes.length > 1 ? "s" : ""} PDF` : "Bientôt"}</small></span>${ico("chevron")}</summary>
-        ${s.notes.length ? notes(s.notes) : `<p>Les notes de cette source arrivent bientôt.</p>`}</details>`).join("")}</section>`],
+    notes: () => ["Notes", `<div class="tete"><h1>Notes</h1><p>Les notes PDF de chaque source, à lire ou à garder. Touche le crayon pour changer un titre.</p></div>
+      <section class="bloc notes">${C.sources.map(s => `<div class="note"><details data-note="${s.id}"><summary><img src="${esc(s.image)}" alt=""><span class="nom">${esc(titre("source:" + s.id, s.nom))}<small>${s.notes.length ? `${s.notes.length} note${s.notes.length > 1 ? "s" : ""} PDF` : "Bientôt"}</small></span>${ico("chevron")}</summary>
+        ${s.notes.length ? notes(s.notes) : `<p>Les notes de cette source arrivent bientôt.</p>`}</details>${crayon("source:" + s.id, s.nom)}</div>`).join("")}</section>`],
     "a-propos": () => ["À propos", `<div class="tete centre"><svg class="grand-logo" aria-hidden="true"><use href="#logo"/></svg><h1>À propos</h1><p>${esc(C.aPropos)}</p></div>${contact()}`],
     sources: () => ["Les sept sources", `<div class="tete"><h1>Les sept sources</h1></div><section class="bloc">${listeSources()}</section>`],
     contact: () => ["Nous contacter", `<div class="espace"></div>${contact()}`],
@@ -78,6 +84,7 @@
     $("#onglets").innerHTML = ONGLETS.map(([u, i, n]) => `<a href="#${u || "accueil"}" class="o-${i}" ${u === (route || "") ? 'aria-current="page"' : ""}>${ico(i)}<span>${n}</span></a>`).join("");
     if (menu.open) menu.close();
     if (vis.open) vis.close();
+    if (boite.open) boite.close();
     scrollTo(0, 0);
     if (!premier) page.focus({ preventScroll: true });
     premier = false;
@@ -140,6 +147,7 @@
     const c = b.closest(".carrousel");
     if (c && +b.style.getPropertyValue("--a") > .5) c.scrollTo({ left: b.offsetLeft + b.offsetWidth / 2 - c.clientWidth / 2, behavior: calme ? "auto" : "smooth" });
     else if (b.dataset.photo) { const i = vis.querySelector("img"); i.src = b.dataset.photo; i.alt = b.dataset.titre; vis.querySelector("p").textContent = b.dataset.titre; vis.showModal(); }
+    else if (b.dataset.cle) ouvrirTitre(b);
     else if (b.dataset.piste) jouer(+b.dataset.piste);
     else if (b.dataset.favori) {
       const f = b.dataset.favori; favoris = favoris.includes(f) ? favoris.filter(x => x !== f) : [...favoris, f];
@@ -147,6 +155,32 @@
       try { localStorage.setItem("abba-favoris", JSON.stringify(favoris)); } catch {}
     }
   });
+  /* ---------- Modifier un titre ---------- */
+  const boite = $("#boite-titre"), champ = $("#champ-titre");
+  let enCours = null;
+  function ouvrirTitre(b) {
+    enCours = { cle: b.dataset.cle, origine: b.dataset.origine };
+    champ.value = titre(enCours.cle, enCours.origine);
+    $("#titre-origine").hidden = !titres[enCours.cle];
+    boite.showModal(); champ.select();
+  }
+  function garderTitre(texte) {
+    const { cle, origine } = enCours, t = texte.trim();
+    if (!t || t === origine) delete titres[cle]; else titres[cle] = t;
+    let garde = true;
+    try { localStorage.setItem("abba-titres", JSON.stringify(titres)); } catch { garde = false; }
+    boite.close();
+    const ouverts = [...page.querySelectorAll("details[open]")].map(d => d.dataset.note), y = scrollY;
+    afficher();
+    ouverts.forEach(id => { const d = page.querySelector(`details[data-note="${id}"]`); if (d) d.open = true; });
+    scrollTo(0, y);
+    page.querySelector(`[data-cle="${CSS.escape(cle)}"]`)?.focus({ preventScroll: true });
+    dire(garde ? "Titre enregistré" : "Titre changé, mais ce navigateur ne peut pas le garder");
+  }
+  $("#form-titre").onsubmit = e => { e.preventDefault(); garderTitre(champ.value); };
+  $("#titre-origine").onclick = () => garderTitre("");
+  $("#titre-annuler").onclick = () => boite.close();
+
   let minuterie;
   const dire = t => { const m = $("#message"); m.textContent = t; m.hidden = false; clearTimeout(minuterie); minuterie = setTimeout(() => m.hidden = true, 2600); };
   $("#partager").onclick = async () => {

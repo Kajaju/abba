@@ -100,10 +100,21 @@ figcaption{margin-top:.75rem;font-weight:600}
 .piste.active .carre{background:#fff;color:#000}
 .coeur[aria-pressed=true] .ico{fill:#fff}
 
-.notes details{border-bottom:1px solid var(--trait)}
-.notes summary{display:grid;grid-template-columns:6.5rem 1fr 1.5rem;gap:1.1rem;align-items:center;padding:.75rem 0;cursor:pointer;list-style:none}
+.note{position:relative;border-bottom:1px solid var(--trait)}
+.note>.crayon{position:absolute;right:0;top:1.350rem}
+.crayon{color:var(--doux)}
+.crayon .ico{width:1.3rem;height:1.3rem}
+.fichiers li{display:flex;align-items:center;justify-content:space-between}
+.boite{margin:auto;width:min(26rem,calc(100vw - 2rem));padding:1.5rem;border-radius:2rem;background:#0b1a4a}
+.boite form{display:grid;gap:.75rem}
+.boite h2{margin:0}
+.boite label{font-weight:600}
+.boite input{width:100%;min-height:3.250rem;padding:.6rem 1.25rem;font:400 1.0625rem var(--texte);color:#000;background:#fff;border:0;border-radius:2rem}
+.boite p{font-size:.95rem}
+.boite .touche{justify-content:center}
+.notes summary{display:grid;grid-template-columns:5rem 1fr 1.500rem;gap:.9rem;align-items:center;padding:.75rem 3rem .75rem 0;overflow-wrap:anywhere;cursor:pointer;list-style:none}
 .notes summary::-webkit-details-marker{display:none}
-.notes summary img{width:6.5rem;height:4rem;object-fit:cover;border-radius:2rem}
+.notes summary img{width:5rem;height:4rem;object-fit:cover;border-radius:2rem}
 .notes summary>.ico{transform:rotate(90deg);transition:transform .2s}
 .notes [open] summary>.ico{transform:rotate(-90deg)}
 .notes details>p{padding:.25rem 0 1.25rem}
