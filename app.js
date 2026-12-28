@@ -58,7 +58,7 @@
         `<li><button class="piste" data-piste="${i}"><span class="carre">${ico("lecture")}</span><span><strong>${esc(a.titre)}</strong><small>${esc(a.info)}</small></span></button>
          <button class="rond coeur" data-favori="${esc(a.fichier)}" aria-pressed="${favoris.includes(a.fichier)}" aria-label="Favori : ${esc(a.titre)}">${ico("coeur")}</button></li>`).join("")}</ul>`
         : `<p>Les premiers audios arrivent bientôt.</p>`}</section>`],
-    notes: () => ["Notes", `<div class="tete"><h1>Notes</h1><p>Les notes PDF de chaque source, à lire ou à garder. Touche le crayon pour changer un titre.</p></div>
+    notes: () => ["Notes", `<div class="tete"><h1>Notes</h1><p>Les notes PDF</p></div>
       <section class="bloc notes">${C.sources.map(s => `<div class="note"><details data-note="${s.id}"><summary><img src="${esc(s.image)}" alt=""><span class="nom">${esc(titre("source:" + s.id, s.nom))}<small>${s.notes.length ? `${s.notes.length} note${s.notes.length > 1 ? "s" : ""} PDF` : "Bientôt"}</small></span>${ico("chevron")}</summary>
         ${s.notes.length ? notes(s.notes) : `<p>Les notes de cette source arrivent bientôt.</p>`}</details>${crayon("source:" + s.id, s.nom)}</div>`).join("")}</section>`],
     "a-propos": () => ["À propos", `<div class="tete"><h1>À propos</h1></div><section class="bloc profils">
