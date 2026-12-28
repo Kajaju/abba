@@ -25,7 +25,7 @@ small{display:block;font:400 .9375rem/1.4 var(--texte);color:var(--doux)}
 .plein{background:#fff;color:#000}
 
 .haut{position:fixed;inset:0 0 auto;z-index:5;display:grid;grid-template-columns:2.75rem 1fr 2.75rem;align-items:center;
-  padding:calc(.5rem + env(safe-area-inset-top)) .75rem .5rem;background:linear-gradient(rgb(0 0 0/.85),transparent)}
+  padding:calc(.5rem + env(safe-area-inset-top)) .75rem 1.1rem;background:linear-gradient(#000 70%,transparent)}
 .marque{justify-self:center;display:flex;align-items:center;gap:.6rem;font:400 1.375rem/1 var(--titre)}
 .marque svg{width:1.4rem;height:1.9rem;fill:#fff}
 .est-accueil .marque{visibility:hidden}

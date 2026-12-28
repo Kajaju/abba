@@ -64,7 +64,7 @@ window.ABBA = {
       nom: "Charel Londessoko",
       sousTitre: "Fondateur",
       photo: "",   // ex. "images/charel.jpg"
-      texte: ["Congolais et étudiant, Charel est basé en Russie, précisément à Moscou."],
+      texte: ["Congolais et étudiant, basé en Russie, précisément à Moscou."],
       liens: [],
     },
   },
