@@ -1,7 +1,7 @@
 (() => {
   const $ = s => document.querySelector(s), CLE = "abba-admin-cle";
   const edition = $("#edition"), etat = $("#etat"), publier = $("#publier");
-  const MO = 1048576, MAX = 40; // taille maximale d'un fichier, en Mo
+  const MO = 1048576, MAX = 25; // taille maximale d'un fichier, en Mo
   let depot, C, ajouts = new Map(), change = false, occupe = 0;
 
   /* ---------- Petits outils ---------- */
@@ -39,7 +39,7 @@
     ajouts.set(chemin, { blob, url: URL.createObjectURL(blob) });
     return chemin;
   }
-  const taille = f => { if (f.size > MAX * MO) throw new Error(`« ${f.name} » est trop lourd : ${MAX} Mo maximum.`); };
+  const taille = f => { if (f.size > MAX * MO) throw new Error(`« ${f.name} » est trop lourd : ${MAX} Mo maximum. Une vidéo enregistrée depuis WhatsApp est plus légère.`); };
   const nomSimple = f => f.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim();
   function dessiner(source, l, h) {
     const r = Math.min(1, 1600 / Math.max(l, h)), c = el("canvas", { width: Math.round(l * r), height: Math.round(h * r) });
@@ -126,6 +126,7 @@
 
   /* ---------- Connexion et publication ---------- */
   const message = e => ({ 401: "Clé d’accès incorrecte ou expirée.", 403: "Cette clé n’a pas le droit de modifier le site.", 404: "Cette clé n’a pas le droit de modifier le site.",
+    lourd: "Un fichier n’est pas passé : trop lourd pour ta connexion. Essaie en Wi-Fi, ou avec la vidéo enregistrée depuis WhatsApp, plus légère.",
     reseau: "Pas de connexion internet. Réessaie.", conflit: "Le site a été modifié ailleurs. Touche « Annuler mes changements » pour charger la nouvelle version, puis recommence." })[e.code] || "Un problème est survenu. Réessaie dans un instant.";
   function vider() { ajouts.forEach(a => URL.revokeObjectURL(a.url)); ajouts = new Map(); change = false; publier.disabled = true; }
   async function recharger() {

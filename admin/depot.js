@@ -38,7 +38,9 @@
         for (const [i, c] of envoi.entries()) {
           const a = ajouts.get(c);
           dire(`Envoi du fichier ${i + 1} sur ${envoi.length}`);
-          a.sha ||= (await api("/git/blobs", { content: await b64(a.blob), encoding: "base64" })).sha;
+          // GitHub coupe un envoi de plus d'une minute environ, parfois avec une erreur 401 trompeuse
+          try { a.sha ||= (await api("/git/blobs", { content: await b64(a.blob), encoding: "base64" })).sha; }
+          catch (e) { throw a.blob.size > 2e6 ? Object.assign(e, { code: "lourd" }) : e; }
           arbre.push({ path: c, mode: "100644", type: "blob", sha: a.sha });
         }
         dire("Mise à jour du site");
