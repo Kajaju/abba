@@ -46,28 +46,33 @@ window.ABBA = {
       texte: "Prendre soin de ses émotions et trouver la paix.", photos: [], videos: [], notes: [] },
   ],
 
-  // Page À propos : une partie pour la plateforme, une partie pour Pierre.
+  // Page À propos : une partie pour la plateforme, une partie pour le fondateur.
+  // Chaque ligne de "texte" est un paragraphe.
   // liens: [{ nom: "Facebook", adresse: "https://facebook.com/..." }],
   aPropos: {
     plateforme: {
       nom: "ABBA",
       sousTitre: "My Abundant Source",
-      texte: "ABBA, My Abundant Source, réunit sept sources pour accompagner chaque domaine de la vie, avec des photos, des vidéos, des notes et les audios de Sinai.",
+      texte: [
+        "ABBA désigne un mot hébreu qui signifie, au sens brut, « père ». Mais dans son entièreté, le mot parle d’une source, d’où l’on tire notre existence, ou d’un ressourcement quelconque.",
+        "Ici, ABBA est l’appli qui englobe plusieurs aspects de la vie dans lesquels nous aimerions apporter notre main. Chez nous, nous tendons d’abord le cœur, et la main suit.",
+        "Nous venons avec le cœur de « Abba », lui qui est notre source à tous. Et nous aimerions qu’à travers nous, le monde puisse le voir, voir son cœur de Père, de ABBA, lui qui s’occupe de tous les aspects de nos vies.",
+      ],
       liens: [],
     },
-    pierre: {
-      nom: "Pierre",
-      sousTitre: "",
-      photo: "",   // ex. "images/pierre.jpg"
-      texte: "La présentation de Pierre arrive bientôt.",
+    fondateur: {
+      nom: "Charel Londessoko",
+      sousTitre: "Fondateur",
+      photo: "",   // ex. "images/charel.jpg"
+      texte: ["Congolais et étudiant, Charel est basé en Russie, précisément à Moscou."],
       liens: [],
     },
   },
 
   // Laisse "" tant que tu n'as pas l'information : la ligne reste cachée.
   contact: {
-    whatsapp: "",   // numéro international sans + ni espaces, ex. "33600000000"
-    email: "",
+    whatsapp: "79251445681",   // numéro international sans + ni espaces, ex. "33600000000"
+    email: "charellondessoko@gmail.com",
     facebook: "",   // adresse complète, ex. "https://facebook.com/..."
     youtube: "",
     instagram: "",

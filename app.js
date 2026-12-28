@@ -30,14 +30,14 @@
     `<li><a href="${esc(n.fichier)}" target="_blank" rel="noopener">${ico("notes")}<span>${esc(titre("note:" + n.fichier, n.titre))}</span></a>${crayon("note:" + n.fichier, n.titre)}</li>`).join("")}</ul>`;
 
   const profil = (p, rond) => `<article class="profil"><div class="portrait">${p.photo ? `<img src="${esc(p.photo)}" alt="Photo de ${esc(p.nom)}">` : rond}</div>
-    <h2>${esc(p.nom)}</h2>${p.sousTitre ? `<small>${esc(p.sousTitre)}</small>` : ""}<p>${esc(p.texte)}</p>
+    <h2>${esc(p.nom)}</h2>${p.sousTitre ? `<small>${esc(p.sousTitre)}</small>` : ""}${p.texte.map(t => `<p>${esc(t)}</p>`).join("")}
     ${listeLiens(p.liens.filter(l => /^https:\/\//.test(l.adresse)).map(l => [l.nom, l.adresse]))}</article>`;
-  const listeLiens = l => l.length ? `<ul class="liens">${l.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}${ico("chevron")}</a></li>`).join("")}</ul>` : "";
+  const listeLiens = l => l.length ? `<ul class="liens">${l.map(([n, u, detail]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener"><span>${esc(n)}${detail ? `<small>${esc(detail)}</small>` : ""}</span>${ico("chevron")}</a></li>`).join("")}</ul>` : "";
 
   function contact() {
     const c = C.contact, liens = [];
-    if (c.whatsapp) liens.push(["WhatsApp", "https://wa.me/" + c.whatsapp.replace(/\D/g, "")]);
-    if (c.email) liens.push(["E-mail", "mailto:" + c.email]);
+    if (c.whatsapp) liens.push(["WhatsApp", "https://wa.me/" + c.whatsapp.replace(/\D/g, ""), "+" + c.whatsapp.replace(/\D/g, "")]);
+    if (c.email) liens.push(["E-mail", "mailto:" + c.email, c.email]);
     for (const [k, n] of [["facebook", "Facebook"], ["youtube", "YouTube"], ["instagram", "Instagram"]]) if (/^https:\/\//.test(c[k])) liens.push([n, c[k]]);
     return `<section class="bloc contact"><h2>Nous contacter</h2>${listeLiens(liens) || `<p>Nos coordonnées seront bientôt affichées ici.</p>`}</section>`;
   }
@@ -63,7 +63,7 @@
         ${s.notes.length ? notes(s.notes) : `<p>Les notes de cette source arrivent bientôt.</p>`}</details>${crayon("source:" + s.id, s.nom)}</div>`).join("")}</section>`],
     "a-propos": () => ["À propos", `<div class="tete"><h1>À propos</h1></div><section class="bloc profils">
       ${profil(C.aPropos.plateforme, `<svg aria-hidden="true"><use href="#logo"/></svg>`)}
-      ${profil(C.aPropos.pierre, esc(C.aPropos.pierre.nom[0]))}</section>${contact()}`],
+      ${profil(C.aPropos.fondateur, esc(C.aPropos.fondateur.nom[0]))}</section>${contact()}`],
     sources: () => ["Les sept sources", `<div class="tete"><h1>Les sept sources</h1></div><section class="bloc">${listeSources()}</section>`],
     contact: () => ["Nous contacter", `<div class="espace"></div>${contact()}`],
   };
