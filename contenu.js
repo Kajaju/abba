@@ -1,0 +1,58 @@
+/* ============================================================
+   TOUT LE CONTENU DU SITE SE MODIFIE ICI.
+   1. Copie ton fichier dans le dossier images, videos, audios ou notes.
+   2. Ajoute une ligne ci-dessous avec le nom du fichier.
+   Garde bien les guillemets et la virgule à la fin des lignes.
+   ============================================================ */
+window.ABBA = {
+  // Photos du carrousel (accueil et page Photos)
+  photos: [
+    { image: "images/source-1.jpg", titre: "Avant l’aube" },
+    { image: "images/source-2.jpg", titre: "Les premières lueurs" },
+    { image: "images/source-3.jpg", titre: "Le sommet s’éclaire" },
+    { image: "images/source-5.jpg", titre: "La brume se lève" },
+    { image: "images/source-7.jpg", titre: "Le plein jour" },
+  ],
+
+  // Vidéos de l'accueil : 1 à 2 minutes maximum
+  videos: [
+    { fichier: "videos/sinai.mp4", image: "images/sinai.jpg", titre: "Sinai" },
+  ],
+
+  // Audios de la page Sinai
+  sinai: [
+    { fichier: "audios/sinai-extrait.mp3", titre: "Extrait de la vidéo Sinai", info: "Audio d’essai" },
+  ],
+
+  // Les sept sources. Dans chacune, on peut ajouter :
+  //   photos: [{ image: "images/nom.jpg", titre: "Légende" }],
+  //   videos: [{ fichier: "videos/nom.mp4", image: "images/nom.jpg", titre: "Titre" }],
+  //   notes:  [{ fichier: "notes/nom.pdf", titre: "Titre de la note" }],
+  sources: [
+    { id: "knowledge", nom: "Ma source de connaissance", image: "images/source-1.jpg",
+      texte: "Apprendre, comprendre et grandir dans la connaissance.", photos: [], videos: [], notes: [] },
+    { id: "health", nom: "Ma source de santé", image: "images/source-2.jpg",
+      texte: "Prendre soin de son corps, jour après jour.", photos: [], videos: [], notes: [] },
+    { id: "joy", nom: "Ma source de joie", image: "images/source-3.jpg",
+      texte: "Retrouver la joie et la partager autour de soi.", photos: [], videos: [], notes: [] },
+    { id: "job", nom: "Ma source de travail", image: "images/source-4.jpg",
+      texte: "Avancer dans son travail et ses projets.", photos: [], videos: [], notes: [] },
+    { id: "development", nom: "Ma source de développement", image: "images/source-5.jpg",
+      texte: "Développer ses capacités et aller plus loin.", photos: [], videos: [], notes: [] },
+    { id: "abundant-life", nom: "Ma source de vie abondante", image: "images/source-6.jpg",
+      texte: "Vivre pleinement, dans l’abondance.", photos: [], videos: [], notes: [] },
+    { id: "emotional-health", nom: "Ma source de santé émotionnelle", image: "images/source-7.jpg",
+      texte: "Prendre soin de ses émotions et trouver la paix.", photos: [], videos: [], notes: [] },
+  ],
+
+  aPropos: "ABBA, Ma Source Abondante, réunit sept sources pour accompagner chaque domaine de la vie, avec des photos, des vidéos, des notes et les audios de Sinai.",
+
+  // Laisse "" tant que tu n'as pas l'information : la ligne reste cachée.
+  contact: {
+    whatsapp: "",   // numéro international sans + ni espaces, ex. "33600000000"
+    email: "",
+    facebook: "",   // adresse complète, ex. "https://facebook.com/..."
+    youtube: "",
+    instagram: "",
+  },
+};

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ABBA</title>
+<meta name="claude:search" content="Site ABBA, Ma Source Abondante : accueil avec photos et vidéos, sept sources à ouvrir en catalogues, audios Sinai, notes PDF et contact. Fond noir et bleu nuit, texte blanc, logo A et lever de soleil sur la montagne.">
+<meta name="description" content="ABBA, Ma Source Abondante : sept sources, des photos, des vidéos, des notes et les audios de Sinai.">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ABBA">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="images/icone-180.png">
+<link rel="apple-touch-icon" href="images/icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Belleza&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg hidden>
+  <symbol id="logo" viewBox="88 16 383 528"><path fill-rule="evenodd" d="M224 16H301L471 544H395L331 345H175C158 430 150 500 164 544H88L242 69ZM247 86L326 331H177C195 250 225 155 247 86Z"/></symbol>
+  <symbol id="i-accueil" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20h-6v-5H9v5H3z"/></symbol>
+  <symbol id="i-photos" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 5M15.5 9h.01"/></symbol>
+  <symbol id="i-sinai" viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 2.500-4L22 19z"/></symbol>
+  <symbol id="i-notes" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9.500 11h6M9.500 15h6"/></symbol>
+  <symbol id="i-apropos" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.500h.01"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-fermer" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-retour" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-lecture" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="3.500" d="M8.500 6v12M15.500 6v12"/></symbol>
+  <symbol id="i-coeur" viewBox="0 0 24 24"><path d="M12 20S3.500 14.800 3.500 9A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8.500 2c0 5.800-8.500 11-8.500 11z"/></symbol>
+</svg>
+<a class="evitement" href="#page">Aller au contenu</a>
+<header class="haut">
+  <button class="rond" id="ouvrir-menu" aria-label="Ouvrir le menu" aria-haspopup="dialog"><svg class="ico"><use href="#i-menu"/></svg></button>
+  <a class="marque" href="#accueil" aria-label="ABBA, accueil"><svg><use href="#logo"/></svg><span>ABBA</span></a>
+</header>
+<main id="page" tabindex="-1"></main>
+<div class="lecteur" id="lecteur" hidden>
+  <button class="rond plein" id="lecteur-bouton" aria-label="Mettre en pause"></button>
+  <div class="lecteur-corps"><strong id="lecteur-titre"></strong>
+  <input type="range" id="lecteur-barre" min="0" max="100" step="0.1" value="0" aria-label="Position dans l’audio"></div>
+  <span id="lecteur-temps">0:00</span>
+  <button class="rond" id="lecteur-fermer" aria-label="Fermer le lecteur"><svg class="ico"><use href="#i-fermer"/></svg></button>
+</div>
+<nav class="onglets" id="onglets" aria-label="Navigation principale"></nav>
+<dialog class="menu" id="menu" aria-label="Menu"></dialog>
+<dialog class="visionneuse" id="visionneuse" aria-label="Photo"><button class="rond" aria-label="Fermer la photo"><svg class="ico"><use href="#i-fermer"/></svg></button><img alt=""><p></p></dialog>
+<audio id="audio" preload="none"></audio>
+<noscript><p style="padding:6rem 1.500rem">Active JavaScript dans ton navigateur pour afficher ce site.</p></noscript>
+<script src="contenu.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
