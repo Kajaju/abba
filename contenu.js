@@ -14,7 +14,8 @@ window.ABBA = {
     { image: "images/source-7.jpg", titre: "Le plein jour" },
   ],
 
-  // Vidéos de l'accueil : 1 à 2 minutes maximum
+  // Vidéos de l'accueil : 1 à 2 minutes maximum.
+  // Ajoute une ligne par vidéo : elle prend la place d'une case « Bientôt ».
   videos: [
     { fichier: "videos/sinai.mp4", image: "images/sinai.jpg", titre: "Sinai" },
   ],
@@ -45,7 +46,23 @@ window.ABBA = {
       texte: "Prendre soin de ses émotions et trouver la paix.", photos: [], videos: [], notes: [] },
   ],
 
-  aPropos: "ABBA, My Abundant Source, réunit sept sources pour accompagner chaque domaine de la vie, avec des photos, des vidéos, des notes et les audios de Sinai.",
+  // Page À propos : une partie pour la plateforme, une partie pour Pierre.
+  // liens: [{ nom: "Facebook", adresse: "https://facebook.com/..." }],
+  aPropos: {
+    plateforme: {
+      nom: "ABBA",
+      sousTitre: "My Abundant Source",
+      texte: "ABBA, My Abundant Source, réunit sept sources pour accompagner chaque domaine de la vie, avec des photos, des vidéos, des notes et les audios de Sinai.",
+      liens: [],
+    },
+    pierre: {
+      nom: "Pierre",
+      sousTitre: "",
+      photo: "",   // ex. "images/pierre.jpg"
+      texte: "La présentation de Pierre arrive bientôt.",
+      liens: [],
+    },
+  },
 
   // Laisse "" tant que tu n'as pas l'information : la ligne reste cachée.
   contact: {

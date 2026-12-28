@@ -20,21 +20,26 @@
     `<button class="diapo" data-photo="${esc(p.image)}" data-titre="${esc(p.titre)}"><img src="${esc(p.image)}" alt=""><span>${esc(p.titre)}</span></button>`).join("")}</div>` : "";
   const grille = l => `<div class="grille">${l.map(p =>
     `<button data-photo="${esc(p.image)}" data-titre="${esc(p.titre)}"><img src="${esc(p.image)}" alt="${esc(p.titre)}" loading="lazy"></button>`).join("")}</div>`;
-  const videos = l => `<div class="videos">${l.map(v =>
-    `<figure><video src="${esc(v.fichier)}" poster="${esc(v.image)}" controls playsinline preload="none" aria-label="${esc(v.titre)}"></video><figcaption>${esc(v.titre)}</figcaption></figure>`).join("")}</div>`;
+  // vides : nombre de cases « Bientôt » qui gardent la place des prochaines vidéos
+  const videos = (l, vides = 0) => `<div class="carrousel" data-debut="0" role="group" aria-label="Vidéos à faire défiler">${l.map(v =>
+    `<div class="diapo video"><video src="${esc(v.fichier)}" poster="${esc(v.image)}" playsinline preload="none" aria-label="${esc(v.titre)}"></video><button data-video aria-label="Lire la vidéo : ${esc(v.titre)}"><i>${ico("lecture")}</i><span>${esc(v.titre)}</span></button></div>`).join("")
+    + `<div class="diapo vide">${ico("lecture")}<p>Prochaine vidéo<small>Bientôt</small></p></div>`.repeat(vides)}</div>`;
   const listeSources = () => `<ul class="sources">${C.sources.map(s =>
     `<li><a href="#source-${s.id}"><img src="${esc(s.image)}" alt=""><span class="nom">${esc(s.nom)}<small>${esc(s.theme)}</small></span>${ico("chevron")}</a></li>`).join("")}</ul>`;
   const notes = l => `<ul class="fichiers">${l.map(n =>
     `<li><a href="${esc(n.fichier)}" target="_blank" rel="noopener">${ico("notes")}<span>${esc(titre("note:" + n.fichier, n.titre))}</span></a>${crayon("note:" + n.fichier, n.titre)}</li>`).join("")}</ul>`;
+
+  const profil = (p, rond) => `<article class="profil"><div class="portrait">${p.photo ? `<img src="${esc(p.photo)}" alt="Photo de ${esc(p.nom)}">` : rond}</div>
+    <h2>${esc(p.nom)}</h2>${p.sousTitre ? `<small>${esc(p.sousTitre)}</small>` : ""}<p>${esc(p.texte)}</p>
+    ${listeLiens(p.liens.filter(l => /^https:\/\//.test(l.adresse)).map(l => [l.nom, l.adresse]))}</article>`;
+  const listeLiens = l => l.length ? `<ul class="liens">${l.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}${ico("chevron")}</a></li>`).join("")}</ul>` : "";
 
   function contact() {
     const c = C.contact, liens = [];
     if (c.whatsapp) liens.push(["WhatsApp", "https://wa.me/" + c.whatsapp.replace(/\D/g, "")]);
     if (c.email) liens.push(["E-mail", "mailto:" + c.email]);
     for (const [k, n] of [["facebook", "Facebook"], ["youtube", "YouTube"], ["instagram", "Instagram"]]) if (/^https:\/\//.test(c[k])) liens.push([n, c[k]]);
-    return `<section class="bloc contact"><h2>Nous contacter</h2>${liens.length
-      ? `<ul class="liens">${liens.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${n}${ico("chevron")}</a></li>`).join("")}</ul>`
-      : `<p>Nos coordonnées seront bientôt affichées ici.</p>`}</section>`;
+    return `<section class="bloc contact"><h2>Nous contacter</h2>${listeLiens(liens) || `<p>Nos coordonnées seront bientôt affichées ici.</p>`}</section>`;
   }
 
   /* ---------- Pages ---------- */
@@ -44,7 +49,7 @@
         <h1><svg aria-hidden="true"><use href="#logo"/></svg><span>Abba My Abundant Source</span></h1>
         <div class="touches"><a class="touche pleine" href="#sinai">${ico("lecture")}Écouter Sinai</a><a class="touche" href="#sources">${ico("sources")}Les sources</a><a class="touche" href="#contact">${ico("message")}Contact</a></div></section>
       <section class="bloc large"><h2>Photos</h2>${carrousel(C.photos)}</section>
-      <section class="bloc"><h2>Vidéos</h2>${videos(C.videos)}</section>
+      <section class="bloc large"><h2>Vidéos</h2>${videos(C.videos, Math.max(1, 4 - C.videos.length))}</section>
       <section class="bloc"><h2>Les sept sources</h2>${listeSources()}</section>${contact()}`],
     photos: () => ["Photos", `<div class="tete"><h1>Photos</h1></div><section class="bloc large">${carrousel(C.photos)}</section>
       <section class="bloc"><h2>Toutes les photos</h2>${grille(C.photos)}</section>`],
@@ -56,7 +61,9 @@
     notes: () => ["Notes", `<div class="tete"><h1>Notes</h1><p>Les notes PDF de chaque source, à lire ou à garder. Touche le crayon pour changer un titre.</p></div>
       <section class="bloc notes">${C.sources.map(s => `<div class="note"><details data-note="${s.id}"><summary><img src="${esc(s.image)}" alt=""><span class="nom">${esc(titre("source:" + s.id, s.nom))}<small>${s.notes.length ? `${s.notes.length} note${s.notes.length > 1 ? "s" : ""} PDF` : "Bientôt"}</small></span>${ico("chevron")}</summary>
         ${s.notes.length ? notes(s.notes) : `<p>Les notes de cette source arrivent bientôt.</p>`}</details>${crayon("source:" + s.id, s.nom)}</div>`).join("")}</section>`],
-    "a-propos": () => ["À propos", `<div class="tete centre"><svg class="grand-logo" aria-hidden="true"><use href="#logo"/></svg><h1>À propos</h1><p>${esc(C.aPropos)}</p></div>${contact()}`],
+    "a-propos": () => ["À propos", `<div class="tete"><h1>À propos</h1></div><section class="bloc profils">
+      ${profil(C.aPropos.plateforme, `<svg aria-hidden="true"><use href="#logo"/></svg>`)}
+      ${profil(C.aPropos.pierre, esc(C.aPropos.pierre.nom[0]))}</section>${contact()}`],
     sources: () => ["Les sept sources", `<div class="tete"><h1>Les sept sources</h1></div><section class="bloc">${listeSources()}</section>`],
     contact: () => ["Nous contacter", `<div class="espace"></div>${contact()}`],
   };
@@ -67,7 +74,7 @@
     return [s.nom, `<div class="affiche"><img src="${esc(s.image)}" alt=""><a class="retour" href="#accueil">${ico("retour")}Accueil</a><h1>${esc(s.nom)}</h1></div>
       <section class="bloc"><p class="intro">${esc(s.texte)}</p>${vide ? `<p>Les photos, les vidéos et les informations de cette source arrivent bientôt.</p>` : ""}</section>
       ${s.photos.length ? `<section class="bloc"><h2>Photos</h2>${grille(s.photos)}</section>` : ""}
-      ${s.videos.length ? `<section class="bloc"><h2>Vidéos</h2>${videos(s.videos)}</section>` : ""}
+      ${s.videos.length ? `<section class="bloc large"><h2>Vidéos</h2>${videos(s.videos)}</section>` : ""}
       ${s.notes.length ? `<section class="bloc"><h2>Notes</h2>${notes(s.notes)}</section>` : ""}
       <section class="bloc"><a class="suite" href="#source-${suite.id}"><img src="${esc(suite.image)}" alt=""><span class="nom"><small>Source suivante</small>${esc(suite.nom)}</span>${ico("chevron")}</a></section>`];
   }
@@ -100,10 +107,11 @@
       d.forEach(x => {
         const e = Math.max(-1, Math.min(1, (x.offsetLeft + x.offsetWidth / 2 - m) / x.offsetWidth));
         x.style.setProperty("--e", e.toFixed(3)); x.style.setProperty("--a", Math.abs(e).toFixed(3));
+        if (Math.abs(e) > .6) x.querySelector("video")?.pause(); // vidéo sortie du centre
       });
     };
     el.addEventListener("scroll", () => requestAnimationFrame(maj), { passive: true });
-    const c = d[Math.min(1, d.length - 1)];
+    const c = d[Math.min(+(el.dataset.debut ?? 1), d.length - 1)];
     el.scrollLeft = c.offsetLeft + c.offsetWidth / 2 - el.clientWidth / 2;
     maj();
   }
@@ -145,7 +153,9 @@
   page.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     const c = b.closest(".carrousel");
-    if (c && +b.style.getPropertyValue("--a") > .5) c.scrollTo({ left: b.offsetLeft + b.offsetWidth / 2 - c.clientWidth / 2, behavior: calme ? "auto" : "smooth" });
+    const x = b.closest(".diapo");
+    if (c && +x.style.getPropertyValue("--a") > .5) c.scrollTo({ left: x.offsetLeft + x.offsetWidth / 2 - c.clientWidth / 2, behavior: calme ? "auto" : "smooth" });
+    else if ("video" in b.dataset) { const v = x.querySelector("video"); v.controls = true; b.hidden = true; v.play().catch(() => {}); v.focus(); }
     else if (b.dataset.photo) { const i = vis.querySelector("img"); i.src = b.dataset.photo; i.alt = b.dataset.titre; vis.querySelector("p").textContent = b.dataset.titre; vis.showModal(); }
     else if (b.dataset.cle) ouvrirTitre(b);
     else if (b.dataset.piste) jouer(+b.dataset.piste);
