@@ -29,23 +29,23 @@ window.ABBA = {
   //   videos: [{ fichier: "videos/nom.mp4", image: "images/nom.jpg", titre: "Titre" }],
   //   notes:  [{ fichier: "notes/nom.pdf", titre: "Titre de la note" }],
   sources: [
-    { id: "knowledge", nom: "Ma source de connaissance", image: "images/source-1.jpg",
+    { id: "knowledge", nom: "My knowledge source", theme: "La connaissance", image: "images/source-1.jpg",
       texte: "Apprendre, comprendre et grandir dans la connaissance.", photos: [], videos: [], notes: [] },
-    { id: "health", nom: "Ma source de santé", image: "images/source-2.jpg",
+    { id: "health", nom: "My health source", theme: "La santé", image: "images/source-2.jpg",
       texte: "Prendre soin de son corps, jour après jour.", photos: [], videos: [], notes: [] },
-    { id: "joy", nom: "Ma source de joie", image: "images/source-3.jpg",
+    { id: "joy", nom: "My joy source", theme: "La joie", image: "images/source-3.jpg",
       texte: "Retrouver la joie et la partager autour de soi.", photos: [], videos: [], notes: [] },
-    { id: "job", nom: "Ma source de travail", image: "images/source-4.jpg",
+    { id: "job", nom: "My job source", theme: "Le travail", image: "images/source-4.jpg",
       texte: "Avancer dans son travail et ses projets.", photos: [], videos: [], notes: [] },
-    { id: "development", nom: "Ma source de développement", image: "images/source-5.jpg",
+    { id: "development", nom: "My development source", theme: "Le développement", image: "images/source-5.jpg",
       texte: "Développer ses capacités et aller plus loin.", photos: [], videos: [], notes: [] },
-    { id: "abundant-life", nom: "Ma source de vie abondante", image: "images/source-6.jpg",
+    { id: "abundant-life", nom: "My abundant life source", theme: "La vie abondante", image: "images/source-6.jpg",
       texte: "Vivre pleinement, dans l’abondance.", photos: [], videos: [], notes: [] },
-    { id: "emotional-health", nom: "Ma source de santé émotionnelle", image: "images/source-7.jpg",
+    { id: "emotional-health", nom: "My emotional health source", theme: "La santé émotionnelle", image: "images/source-7.jpg",
       texte: "Prendre soin de ses émotions et trouver la paix.", photos: [], videos: [], notes: [] },
   ],
 
-  aPropos: "ABBA, Ma Source Abondante, réunit sept sources pour accompagner chaque domaine de la vie, avec des photos, des vidéos, des notes et les audios de Sinai.",
+  aPropos: "ABBA, My Abundant Source, réunit sept sources pour accompagner chaque domaine de la vie, avec des photos, des vidéos, des notes et les audios de Sinai.",
 
   // Laisse "" tant que tu n'as pas l'information : la ligne reste cachée.
   contact: {

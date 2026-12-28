@@ -17,7 +17,7 @@
   const videos = l => `<div class="videos">${l.map(v =>
     `<figure><video src="${esc(v.fichier)}" poster="${esc(v.image)}" controls playsinline preload="none" aria-label="${esc(v.titre)}"></video><figcaption>${esc(v.titre)}</figcaption></figure>`).join("")}</div>`;
   const listeSources = () => `<ul class="sources">${C.sources.map(s =>
-    `<li><a href="#source-${s.id}"><img src="${esc(s.image)}" alt=""><span class="nom">${esc(s.nom)}</span>${ico("chevron")}</a></li>`).join("")}</ul>`;
+    `<li><a href="#source-${s.id}"><img src="${esc(s.image)}" alt=""><span class="nom">${esc(s.nom)}<small>${esc(s.theme)}</small></span>${ico("chevron")}</a></li>`).join("")}</ul>`;
   const notes = l => `<ul class="fichiers">${l.map(n =>
     `<li><a href="${esc(n.fichier)}" target="_blank" rel="noopener">${ico("notes")}<span>${esc(n.titre)}</span></a></li>`).join("")}</ul>`;
 
@@ -35,7 +35,8 @@
   const PAGES = {
     "": () => ["", `
       <section class="hero"><video src="videos/accueil.mp4" poster="images/accueil.jpg" muted loop playsinline ${calme ? "" : "autoplay"} aria-hidden="true" tabindex="-1"></video>
-        <h1><svg aria-hidden="true"><use href="#logo"/></svg><span>Abba Ma Source Abondante</span></h1></section>
+        <h1><svg aria-hidden="true"><use href="#logo"/></svg><span>Abba My Abundant Source</span></h1>
+        <div class="touches"><a class="touche pleine" href="#sinai">${ico("lecture")}Écouter Sinai</a><a class="touche" href="#sources">${ico("sources")}Les sources</a><a class="touche" href="#contact">${ico("message")}Contact</a></div></section>
       <section class="bloc large"><h2>Photos</h2>${carrousel(C.photos)}</section>
       <section class="bloc"><h2>Vidéos</h2>${videos(C.videos)}</section>
       <section class="bloc"><h2>Les sept sources</h2>${listeSources()}</section>${contact()}`],
@@ -50,6 +51,7 @@
       <section class="bloc notes">${C.sources.map(s => `<details><summary><img src="${esc(s.image)}" alt=""><span class="nom">${esc(s.nom)}<small>${s.notes.length ? `${s.notes.length} note${s.notes.length > 1 ? "s" : ""} PDF` : "Bientôt"}</small></span>${ico("chevron")}</summary>
         ${s.notes.length ? notes(s.notes) : `<p>Les notes de cette source arrivent bientôt.</p>`}</details>`).join("")}</section>`],
     "a-propos": () => ["À propos", `<div class="tete centre"><svg class="grand-logo" aria-hidden="true"><use href="#logo"/></svg><h1>À propos</h1><p>${esc(C.aPropos)}</p></div>${contact()}`],
+    sources: () => ["Les sept sources", `<div class="tete"><h1>Les sept sources</h1></div><section class="bloc">${listeSources()}</section>`],
     contact: () => ["Nous contacter", `<div class="espace"></div>${contact()}`],
   };
   function pageSource(id) {
@@ -73,7 +75,7 @@
     document.title = r[0] ? `${r[0]} | ABBA` : "ABBA";
     page.innerHTML = r[1];
     document.body.classList.toggle("est-accueil", !r[0]);
-    $("#onglets").innerHTML = ONGLETS.map(([u, i, n]) => `<a href="#${u || "accueil"}" ${u === (route || "") ? 'aria-current="page"' : ""}>${ico(i)}<span>${n}</span></a>`).join("");
+    $("#onglets").innerHTML = ONGLETS.map(([u, i, n]) => `<a href="#${u || "accueil"}" class="o-${i}" ${u === (route || "") ? 'aria-current="page"' : ""}>${ico(i)}<span>${n}</span></a>`).join("");
     if (menu.open) menu.close();
     if (vis.open) vis.close();
     scrollTo(0, 0);
@@ -145,6 +147,15 @@
       try { localStorage.setItem("abba-favoris", JSON.stringify(favoris)); } catch {}
     }
   });
+  let minuterie;
+  const dire = t => { const m = $("#message"); m.textContent = t; m.hidden = false; clearTimeout(minuterie); minuterie = setTimeout(() => m.hidden = true, 2600); };
+  $("#partager").onclick = async () => {
+    const url = location.href.split("#")[0];
+    try {
+      if (navigator.share) await navigator.share({ title: "ABBA", url });
+      else { await navigator.clipboard.writeText(url); dire("Lien copié"); }
+    } catch (e) { if (e.name !== "AbortError") dire("Copie l’adresse en haut du navigateur"); }
+  };
   addEventListener("hashchange", afficher);
   afficher();
 })();
