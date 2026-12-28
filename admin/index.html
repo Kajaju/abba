@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob:; media-src 'self' blob:; connect-src 'self' https://api.github.com; form-action 'self'; base-uri 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-title" content="ABBA Admin">
+<title>Administration | ABBA</title>
+<link rel="icon" href="../images/icone-180.png">
+<link rel="apple-touch-icon" href="../images/icone-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Belleza&family=Nunito+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body>
+<header><h1>Administration</h1><a href="../" target="_blank" rel="noopener">Voir le site</a></header>
+<main>
+  <form id="connexion">
+    <h2>Connexion</h2>
+    <input type="text" name="username" value="ABBA" autocomplete="username" hidden>
+    <label for="cle">Clé d’accès</label>
+    <input id="cle" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required>
+    <label class="case"><input id="rester" type="checkbox"> Rester connecté sur cet appareil</label>
+    <p>Coche cette case seulement sur ton propre téléphone.</p>
+    <button class="plein">Se connecter</button>
+    <p class="erreur" id="erreur" role="alert"></p>
+  </form>
+  <div id="edition" hidden></div>
+</main>
+<footer id="barre" hidden><p id="etat" role="status"></p><button id="publier" class="plein" disabled>Publier</button></footer>
+<noscript><p>Active JavaScript dans ton navigateur.</p></noscript>
+<script src="depot.js?v=1"></script>
+<script src="admin.js?v=1"></script>
+</body>
+</html>
