@@ -1,7 +1,7 @@
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
-html{background:#000;-webkit-text-size-adjust:100%}
-body{min-height:100dvh;color:#fff;font:400 1.0625rem/1.5 "Nunito Sans","Avenir Next",sans-serif;background:linear-gradient(#000,#03091f 35%,#081640);padding-bottom:calc(8rem + env(safe-area-inset-bottom))}
+html{background:#081640;-webkit-text-size-adjust:100%}
+body{min-height:100dvh;color:#fff;font:400 1.0625rem/1.5 "Nunito Sans","Avenir Next",sans-serif;background:#081640;padding-bottom:calc(8rem + env(safe-area-inset-bottom))}
 header,main{max-width:44rem;margin:auto;padding:1.25rem}
 header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:calc(1.25rem + env(safe-area-inset-top))}
 h1,h2,summary{font-family:"Belleza","Optima",sans-serif;font-weight:400;line-height:1.15}
@@ -31,5 +31,5 @@ details details .dedans{padding-left:1rem}
 .image{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:.5rem}.image .ajout{margin:0}
 .actions{display:flex;flex-wrap:wrap;gap:.5rem}
 .fin{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
-footer{position:fixed;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem max(1.25rem,calc(50vw - 20.75rem)) calc(1rem + env(safe-area-inset-bottom));background:#040c28;border-top:1px solid rgb(255 255 255/.16)}
+footer{position:fixed;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem max(1.25rem,calc(50vw - 20.75rem)) calc(1rem + env(safe-area-inset-bottom));background:#0d1c4e;border-top:1px solid rgb(255 255 255/.16)}
 footer button{flex:none}
