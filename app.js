@@ -47,7 +47,7 @@
   /* ---------- Pages ---------- */
   const PAGES = {
     "": () => ["", `
-      <section class="hero"><video src="videos/accueil.mp4" poster="images/accueil.jpg" muted loop playsinline ${calme ? "" : "autoplay"} aria-hidden="true" tabindex="-1"></video>
+      <section class="hero"><div class="montagne"><video src="videos/accueil.mp4" poster="images/accueil.jpg" muted loop playsinline ${calme ? "" : "autoplay"} aria-hidden="true" tabindex="-1"></video></div>
         <h1><svg aria-hidden="true"><use href="#logo"/></svg><span>Abba My Abundant Source</span></h1>
         <div class="touches"><a class="touche pleine" href="#sinai">${ico("lecture")}Écouter Sinai</a><a class="touche" href="#notes">${ico("notes")}Nos livrets</a></div></section>
       <section class="bloc large"><h2>Photos</h2>${carrousel(C.photos)}</section>
