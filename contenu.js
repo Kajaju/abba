@@ -1,23 +1,7 @@
 /* Contenu du site ABBA. Il se modifie depuis la page admin/.
-   Version : initiale */
+   Version : my8bmsbj */
 window.ABBA = {
   "photos": [
-    {
-      "image": "images/source-1.jpg",
-      "titre": "Avant l’aube"
-    },
-    {
-      "image": "images/source-2.jpg",
-      "titre": "Les premières lueurs"
-    },
-    {
-      "image": "images/source-3.jpg",
-      "titre": "Le sommet s’éclaire"
-    },
-    {
-      "image": "images/source-5.jpg",
-      "titre": "La brume se lève"
-    },
     {
       "image": "images/source-7.jpg",
       "titre": "Le plein jour"
@@ -123,9 +107,9 @@ window.ABBA = {
     "fondateur": {
       "nom": "Charel Londessoko",
       "sousTitre": "Fondateur",
-      "photo": "",
+      "photo": "images/ajout-my8bjsye-b45285.jpg",
       "texte": [
-        "Congolais et étudiant, basé en Russie, précisément à Moscou."
+        "Congolais\nEtudiant en Jurisprudence \nBasé en à Moscou ,Russie .\nCréateur des Podcasts Sinaï ."
       ],
       "liens": []
     }
