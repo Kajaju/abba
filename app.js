@@ -6,6 +6,8 @@
   const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const ONGLETS = [["", "accueil", "Accueil"], ["photos", "photos", "Photos"], ["sinai", "sinai", "Sinai"], ["notes", "notes", "Notes"], ["a-propos", "apropos", "À propos"]];
 
+  C.livrets ||= [];
+
   let favoris = [];
   try { favoris = JSON.parse(localStorage.getItem("abba-favoris")) || []; } catch {}
 
@@ -47,36 +49,34 @@
     "": () => ["", `
       <section class="hero"><video src="videos/accueil.mp4" poster="images/accueil.jpg" muted loop playsinline ${calme ? "" : "autoplay"} aria-hidden="true" tabindex="-1"></video>
         <h1><svg aria-hidden="true"><use href="#logo"/></svg><span>Abba My Abundant Source</span></h1>
-        <div class="touches"><a class="touche pleine" href="#sinai">${ico("lecture")}Écouter Sinai</a><a class="touche" href="#sources">${ico("sources")}Les sources</a><a class="touche" href="#contact">${ico("message")}Contact</a></div></section>
+        <div class="touches"><a class="touche pleine" href="#sinai">${ico("lecture")}Écouter Sinai</a><a class="touche" href="#notes">${ico("notes")}Nos livrets</a></div></section>
       <section class="bloc large"><h2>Photos</h2>${carrousel(C.photos)}</section>
       <section class="bloc large"><h2>Vidéos</h2>${videos(C.videos, Math.max(1, 4 - C.videos.length))}</section>
-      <section class="bloc"><h2>Les sept sources</h2>${listeSources()}</section>${contact()}`],
+      <section class="bloc"><h2 class="organisations">Nos organisations</h2>${listeSources()}</section>`],
     photos: () => ["Photos", `<div class="tete"><h1>Photos</h1></div><section class="bloc large">${carrousel(C.photos)}</section>
       <section class="bloc"><h2>Toutes les photos</h2>${grille(C.photos)}</section>`],
     sinai: () => ["Sinai", `<div class="affiche"><img src="images/source-7.jpg" alt=""><h1 class="sinai">Sinai</h1></div>
       <section class="bloc">${C.sinai.length ? `<button class="bouton" data-piste="0">${ico("lecture")}Tout écouter</button><ul class="pistes">${C.sinai.map((a, i) =>
-        `<li><button class="piste" data-piste="${i}"><span class="carre">${ico("lecture")}</span><span><strong>${esc(a.titre)}</strong><small>${esc(a.info)}</small></span></button>
+        `<li><button class="piste" data-piste="${i}"><span class="pochette">${a.image ? `<img src="${esc(a.image)}" alt="">` : ""}<span class="carre">${ico("lecture")}</span></span><span><strong>${esc(a.titre)}</strong><small>${esc(a.info)}</small></span></button>
          <button class="rond coeur" data-favori="${esc(a.fichier)}" aria-pressed="${favoris.includes(a.fichier)}" aria-label="Favori : ${esc(a.titre)}">${ico("coeur")}</button></li>`).join("")}</ul>`
         : `<p>Les premiers audios arrivent bientôt.</p>`}</section>`],
-    notes: () => ["Notes", `<div class="tete"><h1>Notes</h1><p>Les notes PDF</p></div>
-      <section class="bloc notes">${C.sources.map(s => `<div class="note"><details data-note="${s.id}"><summary><img src="${esc(s.image)}" alt=""><span class="nom">${esc(titre("source:" + s.id, s.nom))}<small>${s.notes.length ? `${s.notes.length} note${s.notes.length > 1 ? "s" : ""} PDF` : "Bientôt"}</small></span>${ico("chevron")}</summary>
-        ${s.notes.length ? notes(s.notes) : `<p>Les notes de cette source arrivent bientôt.</p>`}</details>${crayon("source:" + s.id, s.nom)}</div>`).join("")}</section>`],
+    notes: () => ["Nos livrets", `<div class="tete"><h1>Nos livrets</h1></div>
+      <section class="bloc">${C.livrets.length ? notes(C.livrets) : `<p>Les premiers livrets PDF arrivent bientôt.</p>`}</section>`],
     "a-propos": () => ["À propos", `<div class="tete"><h1>À propos</h1></div><section class="bloc profils">
       ${profil(C.aPropos.plateforme, `<svg aria-hidden="true"><use href="#logo"/></svg>`)}
       ${profil(C.aPropos.fondateur, esc(C.aPropos.fondateur.nom[0]))}</section>${contact()}`],
-    sources: () => ["Les sept sources", `<div class="tete"><h1>Les sept sources</h1></div><section class="bloc">${listeSources()}</section>`],
+    sources: () => ["Nos organisations", `<div class="tete"><h1>Nos organisations</h1></div><section class="bloc">${listeSources()}</section>`],
     contact: () => ["Nous contacter", `<div class="espace"></div>${contact()}`],
   };
   function pageSource(id) {
     const i = C.sources.findIndex(s => s.id === id), s = C.sources[i];
     if (!s) return null;
-    const suite = C.sources[(i + 1) % C.sources.length], vide = !s.photos.length && !s.videos.length && !s.notes.length;
+    const suite = C.sources[(i + 1) % C.sources.length], vide = !s.photos.length && !s.videos.length;
     return [s.nom, `<div class="affiche"><img src="${esc(s.image)}" alt=""><a class="retour" href="#accueil">${ico("retour")}Accueil</a><h1>${esc(s.nom)}</h1></div>
-      <section class="bloc"><p class="intro">${esc(s.texte)}</p>${vide ? `<p>Les photos, les vidéos et les informations de cette source arrivent bientôt.</p>` : ""}</section>
+      <section class="bloc"><p class="intro">${esc(s.texte)}</p>${vide ? `<p>Les photos, les vidéos et les informations de cette organisation arrivent bientôt.</p>` : ""}</section>
       ${s.photos.length ? `<section class="bloc"><h2>Photos</h2>${grille(s.photos)}</section>` : ""}
       ${s.videos.length ? `<section class="bloc large"><h2>Vidéos</h2>${videos(s.videos)}</section>` : ""}
-      ${s.notes.length ? `<section class="bloc"><h2>Notes</h2>${notes(s.notes)}</section>` : ""}
-      <section class="bloc"><a class="suite" href="#source-${suite.id}"><img src="${esc(suite.image)}" alt=""><span class="nom"><small>Source suivante</small>${esc(suite.nom)}</span>${ico("chevron")}</a></section>`];
+      <section class="bloc"><a class="suite" href="#source-${suite.id}"><img src="${esc(suite.image)}" alt=""><span class="nom"><small>Organisation suivante</small>${esc(suite.nom)}</span>${ico("chevron")}</a></section>`];
   }
 
   let premier = true;
@@ -146,7 +146,7 @@
 
   /* ---------- Menu, photos, favoris ---------- */
   menu.innerHTML = `<div class="menu-haut"><svg aria-hidden="true"><use href="#logo"/></svg><button class="rond" aria-label="Fermer le menu">${ico("fermer")}</button></div>
-    <h2>Les sept sources</h2>${listeSources()}<ul class="menu-liens">${ONGLETS.map(([u, , n]) => `<li><a href="#${u || "accueil"}">${n}</a></li>`).join("")}<li><a href="#contact">Nous contacter</a></li></ul>`;
+    <h2 class="organisations">Nos organisations</h2>${listeSources()}<ul class="menu-liens">${ONGLETS.map(([u, , n]) => `<li><a href="#${u || "accueil"}">${n}</a></li>`).join("")}<li><a href="#contact">Nous contacter</a></li></ul>`;
   $("#ouvrir-menu").onclick = () => menu.showModal();
   menu.addEventListener("click", e => { if (e.target === menu || e.target.closest("button, a")) menu.close(); });
   vis.addEventListener("click", () => vis.close());
@@ -180,9 +180,8 @@
     let garde = true;
     try { localStorage.setItem("abba-titres", JSON.stringify(titres)); } catch { garde = false; }
     boite.close();
-    const ouverts = [...page.querySelectorAll("details[open]")].map(d => d.dataset.note), y = scrollY;
+    const y = scrollY;
     afficher();
-    ouverts.forEach(id => { const d = page.querySelector(`details[data-note="${id}"]`); if (d) d.open = true; });
     scrollTo(0, y);
     page.querySelector(`[data-cle="${CSS.escape(cle)}"]`)?.focus({ preventScroll: true });
     dire(garde ? "Titre enregistré" : "Titre changé, mais ce navigateur ne peut pas le garder");

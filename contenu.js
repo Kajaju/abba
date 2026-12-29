@@ -1,5 +1,5 @@
 /* Contenu du site ABBA. Il se modifie depuis la page admin/.
-   Version : my8ds3xm */
+   Version : livrets1 */
 window.ABBA = {
   "photos": [
     {
@@ -18,9 +18,11 @@ window.ABBA = {
     {
       "fichier": "audios/sinai-extrait.mp3",
       "titre": "Extrait de la vidéo Sinai",
-      "info": "Audio d’essai"
+      "info": "Audio d’essai",
+      "image": "images/sinai.jpg"
     }
   ],
+  "livrets": [],
   "sources": [
     {
       "id": "knowledge",

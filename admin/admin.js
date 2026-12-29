@@ -97,10 +97,10 @@
     plus => choisir("Ajouter des photos", "image/*", true, async f => plus({ image: await photo(f), titre: "" })));
   const videos = (l, max = Infinity) => liste(l, v => [image("", v, "image"), champ("Titre", v, "titre")],
     plus => choisir("Ajouter une vidéo", "video/*", false, async f => plus(await video(f, max))));
-  const notes = l => liste(l, n => [champ("Titre de la note", n, "titre")],
+  const notes = l => liste(l, n => [champ("Titre du livret", n, "titre")],
     plus => choisir("Ajouter un PDF", "application/pdf,.pdf", true, async f => plus({ fichier: simple(f, "notes", ["pdf"]), titre: nomSimple(f) })));
-  const audios = l => liste(l, a => [champ("Titre", a, "titre"), champ("Petit texte", a, "info")],
-    plus => choisir("Ajouter des audios", "audio/*,.mp3,.m4a", true, async f => plus({ fichier: simple(f, "audios", ["mp3", "m4a", "aac", "wav"]), titre: nomSimple(f), info: "" })));
+  const audios = l => liste(l, a => [image("", a, "image"), champ("Titre", a, "titre"), champ("Petit texte", a, "info")],
+    plus => choisir("Ajouter des audios", "audio/*,.mp3,.m4a", true, async f => plus({ fichier: simple(f, "audios", ["mp3", "m4a", "aac", "wav"]), image: "", titre: nomSimple(f), info: "" })));
   const liens = l => liste(l, x => [champ("Nom du lien", x, "nom"), champ("Adresse", x, "adresse", { type: "url", net: lien })],
     plus => bouton("Ajouter un lien", () => { plus({ nom: "", adresse: "" }); modifie(); }));
   const titre = t => el("h3", { textContent: t });
@@ -111,13 +111,15 @@
 
   function afficher() {
     const c = C.contact;
+    C.livrets ||= [];
     edition.replaceChildren(
       partie("Photos", photos(C.photos)),
       partie("Vidéos de l’accueil", el("p", { textContent: `2 minutes et ${MAX} Mo maximum par vidéo.` }), videos(C.videos, 125)),
       partie("Audios Sinai", audios(C.sinai)),
-      partie("Les sept sources", ...C.sources.map(s => partie(s.nom,
+      partie("Nos livrets (PDF)", notes(C.livrets)),
+      partie("Nos organisations", ...C.sources.map(s => partie(s.nom,
         champs(champ("Nom", s, "nom"), champ("Sous-titre", s, "theme"), champ("Texte", s, "texte", { long: true })), image("Image principale", s, "image"),
-        titre("Photos"), photos(s.photos), titre("Vidéos"), videos(s.videos), titre("Notes PDF"), notes(s.notes)))),
+        titre("Photos"), photos(s.photos), titre("Vidéos"), videos(s.videos)))),
       partie("À propos", partie("La plateforme", ...fiche(C.aPropos.plateforme)), partie("Le fondateur", ...fiche(C.aPropos.fondateur, true))),
       partie("Contact", champs(champ("WhatsApp, avec l’indicatif du pays", c, "whatsapp", { type: "tel", net: v => v.replace(/\D/g, "").replace(/^00/, "") }), champ("E-mail", c, "email", { type: "email" }),
         ...[["facebook", "Facebook"], ["youtube", "YouTube"], ["instagram", "Instagram"]].map(([k, n]) => champ(`Adresse ${n}`, c, k, { type: "url", net: lien })))),
