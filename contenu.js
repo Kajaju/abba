@@ -1,5 +1,5 @@
 /* Contenu du site ABBA. Il se modifie depuis la page admin/.
-   Version : my8bmsbj */
+   Version : my8c44dy */
 window.ABBA = {
   "photos": [
     {
@@ -26,9 +26,18 @@ window.ABBA = {
       "id": "knowledge",
       "nom": "My knowledge source",
       "theme": "La connaissance",
-      "image": "images/source-1.jpg",
-      "texte": "Apprendre, comprendre et grandir dans la connaissance.",
-      "photos": [],
+      "image": "images/ajout-my8c2f6q-45d07b.jpg",
+      "texte": "ABBA my knowledge source , c’est un branche de l’org qui regarde l’aspect connaissance, étude de votre vie . Cette branche lutte contre l’analphabétisme et l’instabilité dans les études , notamment celle des enfants. C’est pour ça que nous tendons notre cœur vers cette aspect de votre vie . Nous proposons de différentes aides pour les enfants qui sont dans des situations d’études instables , vivant dans des foyer monoparental, et l’un des parents ne travaille pas , mais se bat entre s’occuper d’eux à la maison et leurs études en plus . Et nous , venons avec le cœur qui compatis dans cette épreuve pour soutenir , encourager.",
+      "photos": [
+        {
+          "image": "images/ajout-my8c2klq-afba05.jpg",
+          "titre": "ABBA se préoccupe aussi de vos études"
+        },
+        {
+          "image": "images/ajout-my8c3gmx-2317e1.jpg",
+          "titre": "Ps 23"
+        }
+      ],
       "videos": [],
       "notes": []
     },
