@@ -1,10 +1,10 @@
 /* Contenu du site ABBA. Il se modifie depuis la page admin/.
-   Version : my8c44dy */
+   Version : my8ds3xm */
 window.ABBA = {
   "photos": [
     {
-      "image": "images/source-7.jpg",
-      "titre": "Le plein jour"
+      "image": "images/ajout-my8dndah-ecf4a8.jpg",
+      "titre": "Notre Fondation"
     }
   ],
   "videos": [
@@ -34,8 +34,8 @@ window.ABBA = {
           "titre": "ABBA se préoccupe aussi de vos études"
         },
         {
-          "image": "images/ajout-my8c3gmx-2317e1.jpg",
-          "titre": "Ps 23"
+          "image": "images/ajout-my8cwthn-69f002.jpg",
+          "titre": ""
         }
       ],
       "videos": [],
@@ -45,8 +45,8 @@ window.ABBA = {
       "id": "health",
       "nom": "My health source",
       "theme": "La santé",
-      "image": "images/source-2.jpg",
-      "texte": "Prendre soin de son corps, jour après jour.",
+      "image": "images/ajout-my8cmqgx-26f909.jpg",
+      "texte": "Bientôt disponible",
       "photos": [],
       "videos": [],
       "notes": []
@@ -55,9 +55,18 @@ window.ABBA = {
       "id": "joy",
       "nom": "My joy source",
       "theme": "La joie",
-      "image": "images/source-3.jpg",
-      "texte": "Retrouver la joie et la partager autour de soi.",
-      "photos": [],
+      "image": "images/ajout-my8cyf59-ccb431.jpg",
+      "texte": "ABBA my joy’s source :\nEst une branche de la fondation ABBA my abundant source , qui s’occupe de votre joie et votre bien être . Dans les moments où il y’a les célébrations autour , des moments où l’on se remémore des dates et des faits . ABBA vient avec son cœur pour vous apporter la joie , le courage et l’espoir . Et cette branche agit sous le nom de « Faiseur de Joie » , dirigé par  ATIKO Isaac ainsi que ces différents partenaires d’œuvres, qui ont ce cœur là qui se préoccupe de votre joie pendant les différentes périodes de l’année. Retrouver la joie et la partager autour de soi.",
+      "photos": [
+        {
+          "image": "images/ajout-my8d0w2u-e9c624.jpg",
+          "titre": ""
+        },
+        {
+          "image": "images/ajout-my8d0w3q-8ea2dd.jpg",
+          "titre": ""
+        }
+      ],
       "videos": [],
       "notes": []
     },
@@ -65,18 +74,18 @@ window.ABBA = {
       "id": "job",
       "nom": "My job source",
       "theme": "Le travail",
-      "image": "images/source-4.jpg",
-      "texte": "Avancer dans son travail et ses projets.",
+      "image": "images/ajout-my8d5ukk-8d4164.jpg",
+      "texte": "Bientôt disponible",
       "photos": [],
       "videos": [],
       "notes": []
     },
     {
       "id": "development",
-      "nom": "My development source",
+      "nom": "My personal development source",
       "theme": "Le développement",
-      "image": "images/source-5.jpg",
-      "texte": "Développer ses capacités et aller plus loin.",
+      "image": "images/ajout-my8d6795-8d5130.jpg",
+      "texte": "Développer ses capacités et aller plus loin. ABBA ne s’occupe pas seulement de vous aider à vous maintenir mais aussi à vous développer, vos compétences, vos projets. Par plusieurs types d’aide , de conseils et d’orientations . Sur vos questions de formation, d’études ou de spécialisation dans un domaine quelconque.",
       "photos": [],
       "videos": [],
       "notes": []
@@ -85,7 +94,7 @@ window.ABBA = {
       "id": "abundant-life",
       "nom": "My abundant life source",
       "theme": "La vie abondante",
-      "image": "images/source-6.jpg",
+      "image": "images/ajout-my8d7nxq-7af092.jpg",
       "texte": "Vivre pleinement, dans l’abondance.",
       "photos": [],
       "videos": [],
@@ -95,8 +104,8 @@ window.ABBA = {
       "id": "emotional-health",
       "nom": "My emotional health source",
       "theme": "La santé émotionnelle",
-      "image": "images/source-7.jpg",
-      "texte": "Prendre soin de ses émotions et trouver la paix.",
+      "image": "images/ajout-my8dgtf5-53ee34.jpg",
+      "texte": "Dans ce monde où aujourd’hui beaucoup de personnes font fasse à  toutes sortes de choses qui affectent leur santé émotionnelle . ABBA vient tendre son cœur pour apporter son soutien et une lumière dans ses moments qui peuvent parfois paraître sombre . Sans crier sur les toits que vous avez consulté, mais nous apportons personnellement notre cœur et tout ce qui va avec pour vous venir en aide .",
       "photos": [],
       "videos": [],
       "notes": []
@@ -107,7 +116,7 @@ window.ABBA = {
       "nom": "ABBA",
       "sousTitre": "My Abundant Source",
       "texte": [
-        "ABBA désigne un mot hébreu qui signifie, au sens brut, « père ». Mais dans son entièreté, le mot parle d’une source, d’où l’on tire notre existence, ou d’un ressourcement quelconque.",
+        "ABBA désigne un mot hébreu qui signifie, au sens brut, « père ». Mais dans son entièreté, le mot parle d’une source, d’où l’on tire notre existence, ou un ressourcement quelconque.",
         "Ici, ABBA est l’appli qui englobe plusieurs aspects de la vie dans lesquels nous aimerions apporter notre main. Chez nous, nous tendons d’abord le cœur, et la main suit.",
         "Nous venons avec le cœur de « Abba », lui qui est notre source à tous. Et nous aimerions qu’à travers nous, le monde puisse le voir, voir son cœur de Père, de ABBA, lui qui s’occupe de tous les aspects de nos vies."
       ],
