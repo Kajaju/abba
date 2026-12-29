@@ -1,4 +1,4 @@
-:root{--nuit:#081640;--bleu:#17307a;--blanc:#fff;--doux:#c3cbe6;--trait:rgb(255 255 255/.16);
+:root{--nuit:#030a24;--bleu:#0e1f55;--blanc:#fff;--doux:#c3cbe6;--trait:rgb(255 255 255/.16);
   --titre:"Belleza","Optima",sans-serif;--texte:"Nunito Sans","Avenir Next",sans-serif;
   --bas:calc(5.500rem + env(safe-area-inset-bottom));--marge:clamp(1.25rem,5vw,3rem)}
 *{box-sizing:border-box;margin:0}
@@ -32,12 +32,12 @@ small{display:block;font:400 .9375rem/1.4 var(--texte);color:var(--doux)}
 .est-accueil .marque{visibility:hidden}
 
 .onglets{position:fixed;inset:auto .75rem calc(.7rem + env(safe-area-inset-bottom));z-index:5;max-width:30rem;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);
-  height:4.4rem;padding:0 .35rem;border-radius:2.2rem;background:rgb(13 28 78/.94);border:1px solid var(--trait)}
+  height:4.4rem;padding:0 .35rem;border-radius:2.2rem;background:rgb(10 20 54/.94);border:1px solid var(--trait)}
 .onglets a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;margin:.4rem 0;border-radius:1.8rem;font-size:.78rem;color:var(--doux);white-space:nowrap}
 .onglets a[aria-current]{color:#fff;font-weight:700;background:rgb(255 255 255/.13)}
 /* Sinai : la touche ronde du milieu */
 .onglets .o-sinai{justify-content:flex-end;background:none;padding-bottom:.32rem;gap:.3rem}
-.onglets .o-sinai .ico{width:3.500rem;height:3.500rem;padding:.8rem;margin-top:-1.8rem;border-radius:50%;background:#fff;color:#081640;outline:.35rem solid var(--nuit)}
+.onglets .o-sinai .ico{width:3.500rem;height:3.500rem;padding:.8rem;margin-top:-1.8rem;border-radius:50%;background:#fff;color:#030a24;outline:.35rem solid var(--nuit)}
 
 .hero{position:relative;height:100svh;min-height:34rem;overflow:hidden;background:var(--nuit)}
 .hero video{position:absolute;inset:auto 0 0;width:100%;height:78%;object-fit:cover;object-position:50% 30%;
@@ -68,7 +68,7 @@ small{display:block;font:400 .9375rem/1.4 var(--texte);color:var(--doux)}
 .diapo span{position:absolute;inset:auto 0 0;padding:4rem 1.25rem 1.25rem;font:400 1.5rem/1.15 var(--titre);background:linear-gradient(transparent,rgb(0 0 0/.8))}
 .diapo:focus-visible{outline-offset:-5px}
 
-.diapo.video,.diapo.vide{aspect-ratio:9/16;background:#19264e}
+.diapo.video,.diapo.vide{aspect-ratio:9/16;background:#0b1535}
 .diapo video{width:100%;height:100%;object-fit:cover}
 .diapo.video button{position:absolute;inset:0;display:grid;place-items:center}
 .diapo.video i{width:4.500rem;height:4.500rem;display:grid;place-items:center;border-radius:50%;background:#fff;color:#000}
@@ -79,7 +79,7 @@ small{display:block;font:400 .9375rem/1.4 var(--texte);color:var(--doux)}
 .diapo.vide small{margin-top:.35rem}
 
 .profils{display:grid;gap:1.25rem}
-.profil{display:grid;justify-items:center;align-content:start;gap:.6rem;padding:2rem 1.5rem;text-align:center;border-radius:2.250rem;background:rgb(255 255 255/.07)}
+.profil{display:grid;justify-items:center;align-content:start;gap:.6rem;padding:2rem 1.5rem;text-align:center;border-radius:2.250rem;background:rgb(120 150 255/.09)}
 .profil h2{margin:.5rem 0 0}
 .profil small{margin-bottom:.5rem}
 .profil p+p{margin-top:.4rem}
@@ -90,7 +90,7 @@ small{display:block;font:400 .9375rem/1.4 var(--texte);color:var(--doux)}
 
 /* De la première à la dernière source, les images passent de la nuit au plein jour */
 .sources{display:grid;gap:.75rem}
-.sources a{display:grid;grid-template-columns:4.75rem 1fr 1.500rem;align-items:center;gap:1rem;padding:.55rem 1.1rem .55rem .55rem;border-radius:3rem;background:rgb(255 255 255/.07)}
+.sources a{display:grid;grid-template-columns:4.75rem 1fr 1.500rem;align-items:center;gap:1rem;padding:.55rem 1.1rem .55rem .55rem;border-radius:3rem;background:rgb(120 150 255/.09)}
 .sources img{width:4.75rem;height:4.75rem;object-fit:cover;border-radius:50%}
 .nom{font-size:1.4rem}
 .nom small{margin-top:.2rem}
@@ -123,7 +123,7 @@ small{display:block;font:400 .9375rem/1.4 var(--texte);color:var(--doux)}
 .crayon{color:var(--doux)}
 .crayon .ico{width:1.3rem;height:1.3rem}
 .fichiers li{display:flex;align-items:center;justify-content:space-between}
-.boite{margin:auto;width:min(26rem,calc(100vw - 2rem));padding:1.5rem;border-radius:2rem;background:#0b1a4a}
+.boite{margin:auto;width:min(26rem,calc(100vw - 2rem));padding:1.5rem;border-radius:2rem;background:#0a1436}
 .boite form{display:grid;gap:.75rem}
 .boite h2{margin:0}
 .boite label{font-weight:600}
